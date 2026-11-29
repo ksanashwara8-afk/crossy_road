@@ -19,8 +19,18 @@ const draw = function ({ rect, color }) {
 
     r.DrawCircle(x + 19, y + 6, 2, r.BLACK);
 
-    r.DrawLine(x + 11, y + 27, x + 11, y + 30, r.ORANGE);
-    r.DrawLine(x + 20, y + 27, x + 20, y + 30, r.ORANGE);
+    r.DrawLineEx(
+        { x: x + 11, y: y + 27 },
+        { x: x + 11, y: y + 30 },
+        5,
+        r.ORANGE,
+    );
+    r.DrawLineEx(
+        { x: x + 20, y: y + 27 },
+        { x: x + 20, y: y + 30 },
+        5,
+        r.ORANGE,
+    );
 };
 
 const move = function (player, dx, dy) {
@@ -42,7 +52,7 @@ const resetPosition = function (rect, screen) {
 
 const update = function (player, screen) {
     const { rect } = player;
-    const speed = 40;
+    const speed = 10;
 
     if (r.IsKeyPressed(r.KEY_UP)) {
         move(player, 0, -speed);

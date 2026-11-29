@@ -12,7 +12,24 @@ const draw = function (road) {
     }
 };
 
+const drawTree = function (x, y) {
+    r.DrawRectangle(x + 10, y + 20, 10, 25, r.BROWN);
+
+    r.DrawCircle(x + 15, y + 15, 18, r.DARKGREEN);
+    r.DrawCircle(x + 5, y + 20, 12, r.DARKGREEN);
+    r.DrawCircle(x + 25, y + 20, 12, r.DARKGREEN);
+};
+
+const drawTrees = function () {
+    drawTree(40, 360);
+    drawTree(100, 260);
+    drawTree(50, 260);
+    drawTree(720, 300);
+    drawTree(750, 250);
+};
+
 module.exports = {
     create,
     draw,
+    drawTrees,
 };

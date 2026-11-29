@@ -19,7 +19,7 @@ const setup = function () {
     const carConfig = {
         height: 30,
         width: { min: 40, max: 70 },
-        velocity: { min: 100, max: 250 },
+        velocity: { min: 100, max: 300 },
     };
     const cars = c.createArray(carConfig, screen);
 
@@ -56,6 +56,9 @@ const update = function (world) {
         world.score++;
     }
     world.isGameOver = geometry.isColliding(player, cars);
+    if (world.score > 41) {
+        world.isGameOver = true;
+    }
 };
 
 const draw = function (world) {
@@ -65,6 +68,7 @@ const draw = function (world) {
     r.ClearBackground(r.SKYBLUE);
 
     road.draw(roadArea);
+    road.drawTrees();
     c.draw(cars);
     p.draw(player);
 
