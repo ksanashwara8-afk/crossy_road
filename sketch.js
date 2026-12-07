@@ -56,9 +56,6 @@ const update = function (world) {
         world.score++;
     }
     world.isGameOver = geometry.isColliding(player, cars);
-    if (world.score > 41) {
-        world.isGameOver = true;
-    }
 };
 
 const draw = function (world) {
