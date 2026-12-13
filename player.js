@@ -11,6 +11,7 @@ const create = function (rect, velocity, color) {
 const draw = function ({ rect, color }) {
     const x = rect.x;
     const y = rect.y;
+
     r.DrawEllipse(x + 15, y + 19, 13, 11, color);
     r.DrawCircle(x + 15, y + 8, 9, color);
 
@@ -25,6 +26,7 @@ const draw = function ({ rect, color }) {
         5,
         r.ORANGE,
     );
+
     r.DrawLineEx(
         { x: x + 20, y: y + 27 },
         { x: x + 20, y: y + 30 },
@@ -39,31 +41,39 @@ const move = function (player, dx, dy) {
 };
 
 const resetPosition = function (rect, screen) {
-    if (rect.x < 0) rect.x = 0;
+    if (rect.x < 0) {
+        rect.x = 0;
+    }
+
     if (rect.x + rect.width > screen.WIDTH) {
         rect.x = screen.WIDTH - rect.width;
     }
 
-    if (rect.y < 0) rect.y = 0;
-    if (rect.y + rect.height > screen.HEIGHT) {
-        rect.y = screen.HEIGHT - rect.height;
+    if (rect.y > 400) {
+        rect.y = 400;
     }
 };
 
 const update = function (player, screen) {
-    const { rect, velocity } = player;
+    const { rect } = player;
+
+    const horizontalStep = 20;
+    const verticalStep = 40;
 
     if (r.IsKeyPressed(r.KEY_UP)) {
-        move(player, 0, -velocity);
+        move(player, 0, -verticalStep);
     }
+
     if (r.IsKeyPressed(r.KEY_DOWN)) {
-        move(player, 0, velocity);
+        move(player, 0, verticalStep);
     }
+
     if (r.IsKeyPressed(r.KEY_LEFT)) {
-        move(player, -velocity, 0);
+        move(player, -horizontalStep, 0);
     }
+
     if (r.IsKeyPressed(r.KEY_RIGHT)) {
-        move(player, velocity, 0);
+        move(player, horizontalStep, 0);
     }
 
     resetPosition(rect, screen);
