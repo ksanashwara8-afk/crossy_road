@@ -29,8 +29,7 @@ const setup = function () {
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
     r.SetTargetFPS(screen.FPS);
 
-    const pl = r.LoadTexture("./chicken.png");
-    const player = p.create(pl, playerRect, 20, r.WHITE);
+    const player = p.create(playerRect, 20, r.WHITE);
 
     return { screen, player, roadArea, cars, carConfig, isGameOver, score };
 };
