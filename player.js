@@ -1,14 +1,75 @@
 const r = require("raylib");
 
-const create = function (rect, velocity, color) {
+// const create = (rect, jumpVelocity, velocity, isJumping, color) => {
+//     return {
+//         rect: { ...rect },
+//         jumpVelocity: { x: 0, y: -jumpVelocity },
+//         velocity: { x: 0, y: velocity },
+//         isJumping,
+//         color,
+//     };
+// };
+
+// const draw = ({ rect, color }) => {
+//     r.DrawRectangleRec(rect, color);
+// };
+
+// const reset = (dino, groundLevel) => {
+//     const { velocity, rect } = dino;
+
+//     rect.y = groundLevel - rect.height;
+//     velocity.x = 0;
+//     velocity.y = 0;
+
+//     dino.isJumping = false;
+// };
+
+// const jump = (dino) => {
+//     const { velocity, jumpVelocity } = dino;
+
+//     if (dino.isJumping) return;
+
+//     velocity.y = jumpVelocity.y;
+//     dino.isJumping = true;
+// };
+
+// const updatePos = (dino, gravity, groundLevel, dt) => {
+//     const { rect, velocity } = dino;
+
+//     velocity.x += gravity.x * dt;
+//     velocity.y += gravity.y * dt;
+
+//     rect.x += velocity.x * dt;
+//     rect.y += velocity.y * dt;
+
+//     if (rect.y + rect.height > groundLevel) {
+//         reset(dino, groundLevel);
+//     }
+// };
+
+// const update = (isTriggered, dino, gravity, groundLevel, dt) => {
+//     if (isTriggered) {
+//         jump(dino);
+//     }
+//     updatePos(dino, gravity, groundLevel, dt);
+// };
+
+// module.exports = {
+//     create,
+//     draw,
+//     update,
+// };
+
+const create = function (pl, rect, velocity, color) {
     return {
+        pl,
         rect: { ...rect },
-        velocity: { ...velocity },
+        velocity,
         color,
     };
 };
 
-const draw = function ({ rect, color }) {
+const draw = function ({ pl, rect, color }) {
     const x = rect.x;
     const y = rect.y;
     r.DrawEllipse(x + 15, y + 19, 13, 11, color);
@@ -31,6 +92,7 @@ const draw = function ({ rect, color }) {
         5,
         r.ORANGE,
     );
+    // r.DrawTexture(pl, rect.x, rect.y, color);
 };
 
 const move = function (player, dx, dy) {
@@ -51,20 +113,19 @@ const resetPosition = function (rect, screen) {
 };
 
 const update = function (player, screen) {
-    const { rect } = player;
-    const speed = 10;
+    const { rect, velocity } = player;
 
     if (r.IsKeyPressed(r.KEY_UP)) {
-        move(player, 0, -speed);
+        move(player, 0, -velocity);
     }
     if (r.IsKeyPressed(r.KEY_DOWN)) {
-        move(player, 0, speed);
+        move(player, 0, velocity);
     }
     if (r.IsKeyPressed(r.KEY_LEFT)) {
-        move(player, -speed, 0);
+        move(player, -velocity, 0);
     }
     if (r.IsKeyPressed(r.KEY_RIGHT)) {
-        move(player, speed, 0);
+        move(player, velocity, 0);
     }
 
     resetPosition(rect, screen);

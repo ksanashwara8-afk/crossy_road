@@ -14,7 +14,6 @@ const setup = function () {
     const roadArea = road.create(0, 50, screen.WIDTH, 200, r.DARKGRAY);
 
     const playerRect = { x: 380, y: 430, width: 30, height: 30 };
-    const player = p.create(playerRect, { x: 0, y: 0 }, r.WHITE);
 
     const carConfig = {
         height: 30,
@@ -29,6 +28,9 @@ const setup = function () {
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
     r.SetTargetFPS(screen.FPS);
+
+    const pl = r.LoadTexture("./chicken.png");
+    const player = p.create(pl, playerRect, 20, r.WHITE);
 
     return { screen, player, roadArea, cars, carConfig, isGameOver, score };
 };
