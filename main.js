@@ -1,16 +1,16 @@
-const sketch = require("./sketch.js");
+const game = require("./game.js");
 
 const loop = function (world) {
-    while (sketch.running()) {
-        sketch.update(world);
-        sketch.draw(world);
+    while (game.running()) {
+        game.update(world);
+        game.draw(world);
     }
 };
 
 const main = function () {
-    const world = sketch.setup();
+    const world = game.setup();
     loop(world);
-    sketch.teardown();
+    game.teardown();
 };
 
 main();
