@@ -1,76 +1,68 @@
 const r = require("raylib");
 
 const create = function (rect, velocity, color) {
-    return {
-        rect: { ...rect },
-        velocity,
-        color,
+    let position = { ...rect };
+
+    const draw = function () {
+        const x = position.x;
+        const y = position.y;
+
+        r.DrawEllipse(x + 15, y + 19, 13, 11, color);
+        r.DrawCircle(x + 15, y + 8, 9, color);
+
+        r.DrawCircle(x + 12, y, 3, r.RED);
+        r.DrawCircle(x + 17, y, 3, r.RED);
+        r.DrawCircle(x + 19, y + 6, 2, r.BLACK);
+
+        r.DrawLineEx(
+            { x: x + 11, y: y + 27 },
+            { x: x + 11, y: y + 30 },
+            5,
+            r.ORANGE,
+        );
+
+        r.DrawLineEx(
+            { x: x + 20, y: y + 27 },
+            { x: x + 20, y: y + 30 },
+            5,
+            r.ORANGE,
+        );
     };
+
+    const move = function (dx, dy) {
+        position.x += dx;
+        position.y += dy;
+    };
+
+    const resetPosition = function (screen) {
+        if (rect.x < 0) rect.x = 0;
+
+        if (rect.x + rect.width > screen.WIDTH) {
+            rect.x = screen.WIDTH - rect.width;
+        }
+    };
+
+    const update = function (screen) {
+        if (r.IsKeyPressed(r.KEY_UP) || r.IsKeyDown(r.KEY_UP || r.KEY_SPACE)) {
+            move(0, -velocity);
+        }
+
+        if (r.IsKeyPressed(r.KEY_DOWN)) {
+            move(0, velocity);
+        }
+
+        resetPosition(screen);
+    };
+
+    const getY = () => position.y;
+
+    const reset = () => {
+        position = { ...rect };
+    };
+
+    const getRect = () => ({ ...position });
+
+    return { draw, update, getY, getRect, reset };
 };
 
-const draw = function ({ rect, color }) {
-    const x = rect.x;
-    const y = rect.y;
-    r.DrawEllipse(x + 15, y + 19, 13, 11, color);
-    r.DrawCircle(x + 15, y + 8, 9, color);
-
-    r.DrawCircle(x + 12, y, 3, r.RED);
-    r.DrawCircle(x + 17, y, 3, r.RED);
-
-    r.DrawCircle(x + 19, y + 6, 2, r.BLACK);
-
-    r.DrawLineEx(
-        { x: x + 11, y: y + 27 },
-        { x: x + 11, y: y + 30 },
-        5,
-        r.ORANGE,
-    );
-    r.DrawLineEx(
-        { x: x + 20, y: y + 27 },
-        { x: x + 20, y: y + 30 },
-        5,
-        r.ORANGE,
-    );
-};
-
-const move = function (player, dx, dy) {
-    player.rect.x += dx;
-    player.rect.y += dy;
-};
-
-const resetPosition = function (rect, screen) {
-    if (rect.x < 0) rect.x = 0;
-    if (rect.x + rect.width > screen.WIDTH) {
-        rect.x = screen.WIDTH - rect.width;
-    }
-
-    if (rect.y < 0) rect.y = 0;
-    if (rect.y + rect.height > screen.HEIGHT) {
-        rect.y = screen.HEIGHT - rect.height;
-    }
-};
-
-const update = function (player, screen) {
-    const { rect, velocity } = player;
-
-    if (r.IsKeyPressed(r.KEY_UP)) {
-        move(player, 0, -velocity);
-    }
-    if (r.IsKeyPressed(r.KEY_DOWN)) {
-        move(player, 0, velocity);
-    }
-    if (r.IsKeyPressed(r.KEY_LEFT)) {
-        move(player, -velocity, 0);
-    }
-    if (r.IsKeyPressed(r.KEY_RIGHT)) {
-        move(player, velocity, 0);
-    }
-
-    resetPosition(rect, screen);
-};
-
-module.exports = {
-    create,
-    draw,
-    update,
-};
+module.exports = { create };

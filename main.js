@@ -1,15 +1,14 @@
-const game = require("./game.js");
+const { createGame } = require("./game");
 
-const loop = function (world) {
+const main = () => {
+    const game = createGame();
+    game.setup();
+
     while (game.running()) {
-        game.update(world);
-        game.draw(world);
+        game.update();
+        game.draw();
     }
-};
 
-const main = function () {
-    const world = game.setup();
-    loop(world);
     game.teardown();
 };
 

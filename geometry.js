@@ -12,9 +12,13 @@ const checkCollisionRecs = function (rec1, rec2) {
 };
 
 const isColliding = function (player, cars) {
-    for (const car of cars) {
-        if (checkCollisionRecs(car.rect, player.rect)) {
-            return true;
+    const playerRect = player.getRect();
+
+    for (const group of cars) {
+        for (const carRect of group.getRects()) {
+            if (checkCollisionRecs(carRect, playerRect)) {
+                return true;
+            }
         }
     }
 
